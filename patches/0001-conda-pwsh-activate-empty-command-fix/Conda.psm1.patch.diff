@@ -1,0 +1,37 @@
+--- a/Conda.psm1
++++ b/Conda.psm1
+@@
+-        Write-Verbose "[conda shell.powershell activate $Name]`n$activateCommand";
+-        Invoke-Expression -Command $activateCommand;
++        Write-Verbose "[conda shell.powershell activate $Name]`n$activateCommand";
++        # If activate returns an empty string, there's nothing to evaluate.
++        if ($activateCommand.Trim().Length -eq 0) {
++            return;
++        }
++        Invoke-Expression -Command $activateCommand;
+@@
+-            "activate" {
+-                Enter-CondaEnvironment @OtherArgs;
+-            }
++            "activate" {
++                # Normalize common activate flags to Enter-CondaEnvironment params
++                $Params = @{}
++                $Name = $null
++                $i = 0
++                while ($i -lt $OtherArgs.Count) {
++                    $arg = $OtherArgs[$i]
++                    switch ($arg) {
++                        '--stack' { $Params.Stack = $true; $i++; continue }
++                        '-n' { if ($i + 1 -lt $OtherArgs.Count) { $Name = $OtherArgs[$i+1]; $i += 2; continue } else { $i++; continue } }
++                        '--name' { if ($i + 1 -lt $OtherArgs.Count) { $Name = $OtherArgs[$i+1]; $i += 2; continue } else { $i++; continue } }
++                        '-p' { if ($i + 1 -lt $OtherArgs.Count) { $Name = $OtherArgs[$i+1]; $i += 2; continue } else { $i++; continue } }
++                        '--prefix' { if ($i + 1 -lt $OtherArgs.Count) { $Name = $OtherArgs[$i+1]; $i += 2; continue } else { $i++; continue } }
++                        default {
++                            if (-not $Name -and $null -ne $arg -and $arg.Trim().Length -gt 0) { $Name = $arg }
++                            $i++; continue
++                        }
++                    }
++                }
++                if ($Name) { $Params.Name = $Name }
++                Enter-CondaEnvironment @Params;
++            }

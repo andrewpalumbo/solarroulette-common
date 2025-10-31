@@ -1,0 +1,13 @@
+# General
+.DS_Store
+Thumbs.db
+*.bak.*
+
+# Python/Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Logs
+logs/
+*.log
