@@ -1,6 +1,6 @@
 # solarroulette-common
 
-Version: {{VERSION}}
+Version: 0.0.1
 
 Common local tools, patches, and miscellaneous configs shared across projects.
 Structure:
@@ -22,3 +22,4 @@ Workflow (for each fix):
 Notes:
 - Do not commit user-specific secrets or absolute paths from private machines.
 - Some vendor files (e.g., Anaconda modules) may be overwritten by updates; reapply via scripts.
+
